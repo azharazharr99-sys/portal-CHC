@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CHC HUB — Conservation History Community</title>
+
+<meta name="description" content="CHC — Conservation History Community. Komunitas sejarah, budaya, arsip, dan pelestarian warisan peradaban dunia dan Nusantara.">
+<meta name="theme-color" content="#26190e">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                chc: {
+                    50: "#f9f6f0",
+                    100: "#ede4d3",
+                    200: "#d9c7a7",
+                    600: "#5c4028",
+                    700: "#3d2817",
+                    800: "#26190e",
+                    accent: "#8b2626"
+                }
+            }
+        }
+    }
+};
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.font-serif {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.hidden-step {
+    display: none;
+}
+
+.fade-in {
+    animation: fadeIn .45s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-hover {
+    transition: .25s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+}
+
+.timeline-line {
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #d9c7a7;
+}
+
+.timeline-dot {
+    position: relative;
+    z-index: 2;
+}
+
+.splash-exit {
+    transform: translateY(-100%);
+}
+
+.member-card {
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.08), transparent),
+        #26190e;
+    border: 2px solid #c89b50;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #memberCard,
+    #memberCard * {
+        visibility: visible;
+    }
+
+    #memberCard {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+}
+</style>
+</head>
+
+<body class="bg-chc-50 text-slate-800">
+
+<!-- ========================================================= -->
+<!-- SPLASH SCREEN -->
+<!-- ========================================================= -->
+
+<div id="splashScreen"
+class="fixed inset-0 z-50 flex items-center justify-center text-center text-white bg-gradient-to-b from-chc-800 via-chc-700 to-chc-800 px-6">
+
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image:radial-gradient(#d9c7a7 1px,transparent 1px);background-size:28px 28px;">
+    </div>
+
+    <div class="relative max-w-2xl">
+
+        <div class="flex justify-center gap-2 mb-6 flex-wrap">
+            <span class="px-3 py-1 rounded-full bg-amber-600/20 border border-amber-400/30 text-amber-200 text-xs">
+                🏺 ARTEFAK
+            </span>
+
+            <span class="px-3 py-1 rounded-full bg-amber-600/20 border border-amber-400/30 text-amber-200 text-xs">
+                📜 MANUSKRIP
+            </span>
+
+            <span class="px-3 py-1 rounded-full bg-amber-600/20 border border-amber-400/30 text-amber-200 text-xs">
+                🏛️ PERADABAN
+            </span>
+        </div>
+
+        <div class="text-6xl mb-5">
+            🏛️
+        </div>
+
+        <h1 class="text-5xl sm:text-7xl font-bold font-serif text-amber-50">
+            CHC HUB
+        </h1>
+
+        <p class="mt-3 text-amber-300 tracking-[.25em] text-xs sm:text-sm">
+            CONSERVATION HISTORY COMMUNITY
+        </p>
+
+        <div class="mt-8 p-5 rounded-2xl bg-black/20 border border-amber-400/20">
+            <p class="font-serif italic text-amber-100 text-sm">
+                "Memahami masa lalu untuk menjaga warisan masa depan."
+            </p>
+        </div>
+
+        <button
+            onclick="enterWebsite()"
+            class="mt-8 px-8 py-4 rounded-xl bg-amber-600 hover:bg-amber-700 transition font-bold shadow-xl">
+            📜 MASUK KE PORTAL CHC
+        </button>
+
+    </div>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- APP -->
+<!-- ========================================================= -->
+
+<div id="app" class="hidden">
+
+<!-- NAVBAR -->
+
+<header class="sticky top-0 z-40 bg-chc-800 text-white shadow-lg border-b-4 border-amber-600">
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<div class="h-20 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+
+<div class="w-11 h-11 rounded-xl bg-amber-600 flex items-center justify-center font-bold font-serif">
+CHC
+</div>
+
+<div>
+<h1 class="font-serif font-bold text-amber-100">
+CHC HUB
+</h1>
+
+<p class="text-[10px] uppercase tracking-widest text-amber-300">
+History & Heritage
+</p>
+</div>
+
+</div>
+
+
+<nav class="hidden md:flex gap-6 text-sm">
+
+<a href="#home" class="hover:text-amber-300">HOME</a>
+<a href="#features" class="hover:text-amber-300">FEATURES</a>
+<a href="#selection" class="hover:text-amber-300">SELECTION</a>
+<a href="#history" class="hover:text-amber-300">HISTORY</a>
+<a href="#archive" class="hover:text-amber-300">ARCHIVE</a>
+<a href="#about" class="hover:text-amber-300">ABOUT</a>
+
+</nav>
+
+
+<button
+onclick="toggleMobileMenu()"
+class="md:hidden text-amber-200 text-2xl">
+☰
+</button>
+
+</div>
+
+
+<div id="mobileMenu" class="hidden md:hidden pb-5 space-y-3">
+
+<a onclick="toggleMobileMenu()" href="#home" class="block">🏠 Home</a>
+<a onclick="toggleMobileMenu()" href="#features" class="block">📜 Features</a>
+<a onclick="toggleMobileMenu()" href="#selection" class="block">📝 Selection</a>
+<a onclick="toggleMobileMenu()" href="#history" class="block">🏛️ History</a>
+<a onclick="toggleMobileMenu()" href="#archive" class="block">🗺️ Archive</a>
+<a onclick="toggleMobileMenu()" href="#about" class="block">ℹ️ About</a>
+
+</div>
+
+</div>
+</header>
+
+
+<!-- ========================================================= -->
+<!-- HERO -->
+<!-- ========================================================= -->
+
+<section id="home"
+class="relative overflow-hidden bg-chc-700 text-white">
+
+<div class="absolute inset-0 opacity-10"
+style="background-image:radial-gradient(#d9c7a7 1px,transparent 1px);background-size:24px 24px;">
+</div>
+
+<div class="relative max-w-5xl mx-auto px-6 py-24 text-center">
+
+<span class="inline-block px-4 py-2 rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-200 text-xs tracking-widest">
+🏛️ EKOSISTEM SEJARAH & WARISAN
+</span>
+
+<h2 class="mt-6 text-4xl sm:text-6xl font-bold font-serif text-amber-50">
+Jelajahi Jejak Peradaban Dunia & Nusantara
+</h2>
+
+<p class="mt-6 max-w-2xl mx-auto text-amber-100 leading-relaxed">
+CHC adalah ruang digital untuk belajar, mendokumentasikan,
+berbagi, dan ikut menjaga sejarah serta warisan budaya.
+</p>
+
+<div class="mt-8 flex flex-wrap justify-center gap-4">
+
+<a href="#selection"
+class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 font-bold transition">
+📝 DAFTAR ANGGOTA
+</a>
+
+<a href="#history"
+class="px-6 py-3 rounded-xl border border-amber-400/40 bg-black/20 hover:bg-black/40 transition">
+🏛️ EXPLORE HISTORY
+</a>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- STATISTICS -->
+<!-- ========================================================= -->
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+
+<section class="bg-white rounded-2xl shadow-xl p-6 grid grid-cols-2 md:grid-cols-4 gap-5">
+
+<div class="text-center p-5 rounded-xl bg-chc-50">
+<div id="statMembers" class="text-3xl font-bold font-serif text-chc-700">0</div>
+<p class="text-xs text-slate-500 mt-1">ACTIVE MEMBERS</p>
+</div>
+
+<div class="text-center p-5 rounded-xl bg-chc-50">
+<div class="text-3xl font-bold font-serif text-chc-700">48</div>
+<p class="text-xs text-slate-500 mt-1">ARTICLES</p>
+</div>
+
+<div class="text-center p-5 rounded-xl bg-chc-50">
+<div class="text-3xl font-bold font-serif text-chc-700">129</div>
+<p class="text-xs text-slate-500 mt-1">ARCHIVED HERITAGE</p>
+</div>
+
+<div class="text-center p-5 rounded-xl bg-chc-50">
+<div class="text-3xl font-bold font-serif text-chc-700">14</div>
+<p class="text-xs text-slate-500 mt-1">PROJECTS</p>
+</div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- SEARCH -->
+<!-- ========================================================= -->
+
+<section class="mt-12 bg-white rounded-2xl shadow-lg p-6">
+
+<h3 class="font-serif text-xl font-bold text-chc-800">
+🔎 Global History Search
+</h3>
+
+<p class="text-sm text-slate-500 mt-1 mb-4">
+Cari tokoh, kerajaan, peradaban, situs, atau peristiwa sejarah.
+</p>
+
+<input
+id="searchInput"
+oninput="searchHistory()"
+type="text"
+placeholder="Contoh: Majapahit, Romawi, Mesir..."
+class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-600 outline-none">
+
+<div id="searchResults" class="mt-4 hidden"></div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- FEATURES -->
+<!-- ========================================================= -->
+
+<section id="features" class="mt-16">
+
+<div class="text-center mb-8">
+
+<span class="text-xs tracking-widest text-amber-700 font-bold">
+EKOSISTEM CHC
+</span>
+
+<h3 class="text-3xl font-bold font-serif text-chc-800 mt-2">
+Semua yang Kamu Butuhkan
+</h3>
+
+<p class="text-slate-500 text-sm mt-2">
+Satu portal untuk eksplorasi sejarah dan warisan budaya.
+</p>
+
+</div>
+
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="bg-white p-6 rounded-2xl shadow card-hover">
+<div class="text-3xl">📜</div>
+<h4 class="mt-4 font-serif font-bold text-xl">CHC Selection</h4>
+<p class="text-sm text-slate-500 mt-2">
+Pendaftaran anggota CHC dengan sistem multi-step dan ID anggota otomatis.
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow card-hover">
+<div class="text-3xl">🏛️</div>
+<h4 class="mt-4 font-serif font-bold text-xl">Heritage Archive</h4>
+<p class="text-sm text-slate-500 mt-2">
+Jelajahi situs, bangunan, artefak, dan warisan budaya.
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow card-hover">
+<div class="text-3xl">🗺️</div>
+<h4 class="mt-4 font-serif font-bold text-xl">Historical Map</h4>
+<p class="text-sm text-slate-500 mt-2">
+Eksplorasi lokasi sejarah dunia dan Nusantara.
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow card-hover">
+<div class="text-3xl">📚</div>
+<h4 class="mt-4 font-serif font-bold text-xl">History Library</h4>
+<p class="text-sm text-slate-500 mt-2">
+Kumpulan materi dan artikel edukasi sejarah.
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow card-hover">
+<div class="text-3xl">🤖</div>
+<h4 class="mt-4 font-serif font-bold text-xl">History AI</h4>
+<p class="text-sm text-slate-500 mt-2">
+Konsep asisten AI untuk membantu eksplorasi pengetahuan sejarah.
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow card-hover">
+<div class="text-3xl">⏳</div>
+<h4 class="mt-4 font-serif font-bold text-xl">Historical Timeline</h4>
+<p class="text-sm text-slate-500 mt-2">
+Perjalanan kronologis berbagai peradaban dan peristiwa.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- REGISTRATION -->
+<!-- ========================================================= -->
+
+<section id="selection" class="mt-20 bg-white rounded-2xl shadow-xl p-6 sm:p-10">
+
+<div class="flex justify-between items-center border-b pb-5 mb-8">
+
+<div>
+<span class="text-xs text-amber-700 font-bold tracking-widest">
+CHC SELECTION
+</span>
+
+<h3 class="text-2xl font-bold font-serif text-chc-800">
+Pendaftaran Anggota
+</h3>
+</div>
+
+<span id="stepCounter" class="text-xs font-bold text-slate-500">
+Langkah 1 / 8
+</span>
+
+</div>
+
+
+<form id="registrationForm">
+
+<!-- STEP 1 -->
+
+<div class="regStep" data-step="1">
+
+<h4 class="font-serif text-xl font-bold">
+1. Nama Lengkap 👋
+</h4>
+
+<p class="text-sm text-slate-500 mt-1 mb-5">
+Masukkan nama yang ingin digunakan pada kartu anggota.
+</p>
+
+<input
+id="name"
+required
+type="text"
+placeholder="Nama lengkap"
+class="form-input">
+
+</div>
+
+
+<!-- STEP 2 -->
+
+<div class="regStep hidden-step" data-step="2">
+
+<h4 class="font-serif text-xl font-bold">
+2. Username TikTok 🎵
+</h4>
+
+<p class="text-sm text-slate-500 mt-1 mb-5">
+Masukkan username TikTok kamu.
+</p>
+
+<input
+id="tiktok"
+required
+type="text"
+placeholder="@username"
+class="form-input">
+
+</div>
+
+
+<!-- STEP 3 -->
+
+<div class="regStep hidden-step" data-step="3">
+
+<h4 class="font-serif text-xl font-bold">
+3. Umur 🎂
+</h4>
+
+<p class="text-sm text-slate-500 mt-1 mb-5">
+Masukkan umur kamu.
+</p>
+
+<input
+id="age"
+required
+type="number"
+min="10"
+max="100"
+placeholder="Contoh: 15"
+class="form-input">
+
+</div>
+
+
+<!-- STEP 4 -->
+
+<div class="regStep hidden-step" data-step="4">
+
+<h4 class="font-serif text-xl font-bold">
+4. Domisili 📍
+</h4>
+
+<p class="text-sm text-slate-500 mt-1 mb-5">
+Kota atau wilayah tempat tinggal.
+</p>
+
+<input
+id="city"
+required
+type="text"
+placeholder="Contoh: Salatiga"
+class="form-input">
+
+</div>
+
+
+<!-- STEP 5 -->
+
+<div class="regStep hidden-step" data-step="5">
+
+<h4 class="font-serif text-xl font-bold">
+5. Minat Sejarah 🏛️
+</h4>
+
+<p class="text-sm text-slate-500 mt-1 mb-5">
+Pilih bidang sejarah yang paling kamu minati.
+</p>
+
+<select id="interest" required class="form-input">
+
+<option value="">Pilih minat</option>
+<option>Sejarah Nusantara</option>
+<option>Sejarah Dunia</option>
+<option>Arkeologi</option>
+<option>Kerajaan & Peradaban</option>
+<option>Militer & Politik</option>
+<option>Warisan Budaya</option>
+<option>Sejarah Sains</option>
+<option>Dokumentasi Sejarah</option>
+
+</select>
+
+</div>
+
+
+<!-- STEP 6 -->
+
+<div class="regStep hidden-step" data-step="6">
+
+<h4 class="font-serif text-xl font-bold">
+6. Peran yang Diminati 📝
+</h4>
+
+<p class="text-sm text-slate-500 mt-1 mb-5">
+Pilih kontribusi yang ingin kamu lakukan di CHC.
+</p>
+
+<select id="role" required class="form-input">
+
+<option value="">Pilih peran</option>
+<option>Content Creator</option>
+<option>Researcher</option>
+<option>Historian</option>
+<option>Archivist</option>
+<option>Designer</option>
+<option>Moderator</option>
+<option>Explorer</option>
+
+</select>
+
+</div>
+
+
+<!-- STEP 7 -->
+
+<div class="regStep hidden-step" data-step="7">
+
+<h4 class="font-serif text-xl font-bold">
+7. Email 📧
+</h4>
+
+<p class="text-sm text-slate-500 mt-1 mb-5">
+Email untuk informasi komunitas.
+</p>
+
+<input
+id="email"
+required
+type="email"
+placeholder="nama@email.com"
+class="form-input">
+
+</div>
+
+
+<!-- STEP 8 -->
+
+<div class="regStep hidden-step" data-step="8">
+
+<h4 class="font-serif text-xl font-bold">
+8. Konfirmasi 🏺
+</h4>
+
+<div class="bg-chc-50 p-5 rounded-xl mt-5">
+
+<label class="flex gap-3 text-sm">
+
+<input
+id="agreement"
+required
+type="checkbox"
+class="mt-1">
+
+<span>
+Saya menyatakan bahwa data yang saya masukkan benar
+dan bersedia mengikuti aturan komunitas CHC.
+</span>
+
+</label>
+
+</div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<div class="flex justify-between mt-8">
+
+<button
+type="button"
+id="prevBtn"
+onclick="previousStep()"
+class="hidden px-6 py-3 rounded-xl bg-slate-200 font-bold text-sm">
+← Kembali
+</button>
+
+<button
+type="button"
+id="nextBtn"
+onclick="nextStep()"
+class="ml-auto px-6 py-3 rounded-xl bg-chc-700 hover:bg-chc-800 text-white font-bold text-sm">
+Selanjutnya →
+</button>
+
+<button
+type="submit"
+id="submitBtn"
+class="hidden ml-auto px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">
+🏛️ DAFTAR SEKARANG
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- MEMBER CARD -->
+<!-- ========================================================= -->
+
+<section id="memberSection" class="hidden mt-12">
+
+<div class="bg-white rounded-2xl shadow-xl p-6 sm:p-10">
+
+<div class="text-center mb-8">
+
+<span class="text-xs text-amber-700 font-bold tracking-widest">
+REGISTRATION SUCCESS
+</span>
+
+<h3 class="text-3xl font-bold font-serif text-chc-800 mt-2">
+Kartu Anggota CHC
+</h3>
+
+</div>
+
+
+<div id="memberCard"
+class="member-card max-w-xl mx-auto rounded-2xl p-6 text-white">
+
+<div class="flex justify-between items-start">
+
+<div>
+<p class="text-xs tracking-[.3em] text-amber-300">
+CONSERVATION HISTORY COMMUNITY
+</p>
+
+<h3 class="text-3xl font-serif font-bold mt-2">
+CHC
+</h3>
+</div>
+
+<div class="text-4xl">
+🏛️
+</div>
+
+</div>
+
+
+<div class="mt-10">
+
+<p class="text-xs text-amber-300">
+MEMBER NAME
+</p>
+
+<h4 id="cardName" class="text-2xl font-bold font-serif">
+-
+</h4>
+
+</div>
+
+
+<div class="grid grid-cols-2 gap-5 mt-7">
+
+<div>
+<p class="text-[10px] text-amber-300">MEMBER ID</p>
+<p id="cardId" class="font-mono font-bold">-</p>
+</div>
+
+<div>
+<p class="text-[10px] text-amber-300">ROLE</p>
+<p id="cardRole" class="font-bold">-</p>
+</div>
+
+<div>
+<p class="text-[10px] text-amber-300">INTEREST</p>
+<p id="cardInterest" class="font-bold">-</p>
+</div>
+
+<div>
+<p class="text-[10px] text-amber-300">STATUS</p>
+<p class="font-bold text-green-300">ACTIVE</p>
+</div>
+
+</div>
+
+
+<div class="mt-8 pt-4 border-t border-amber-400/20 text-xs text-amber-200">
+CHC HUB • History • Heritage • Conservation
+</div>
+
+</div>
+
+
+<div class="flex flex-wrap justify-center gap-3 mt-6">
+
+<button
+onclick="downloadCard()"
+class="px-5 py-3 rounded-xl bg-chc-700 text-white font-bold text-sm">
+⬇️ Download Member Card
+</button>
+
+<button
+onclick="window.print()"
+class="px-5 py-3 rounded-xl bg-slate-200 font-bold text-sm">
+🖨️ Print
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- HISTORY TIMELINE -->
+<!-- ========================================================= -->
+
+<section id="history" class="mt-20">
+
+<div class="text-center mb-10">
+
+<span class="text-xs tracking-widest text-amber-700 font-bold">
+HISTORICAL TIMELINE
+</span>
+
+<h3 class="text-3xl font-bold font-serif text-chc-800 mt-2">
+Perjalanan Peradaban
+</h3>
+
+</div>
+
+
+<div class="relative max-w-3xl mx-auto">
+
+<div class="timeline-line"></div>
+
+
+<div class="relative pl-14 pb-10">
+
+<div class="timeline-dot absolute left-3 top-1 w-4 h-4 rounded-full bg-amber-600 border-4 border-chc-50"></div>
+
+<h4 class="font-serif text-xl font-bold">
+± 3000 SM — Peradaban Mesopotamia
+</h4>
+
+<p class="text-sm text-slate-500 mt-2">
+Salah satu kawasan awal berkembangnya kota, tulisan, administrasi,
+dan negara-kota.
+</p>
+
+</div>
+
+
+<div class="relative pl-14 pb-10">
+
+<div class="timeline-dot absolute left-3 top-1 w-4 h-4 rounded-full bg-amber-600 border-4 border-chc-50"></div>
+
+<h4 class="font-serif text-xl font-bold">
+± 2500 SM — Peradaban Mesir
+</h4>
+
+<p class="text-sm text-slate-500 mt-2">
+Perkembangan kerajaan, arsitektur monumental, sistem tulisan,
+dan kebudayaan di sepanjang Sungai Nil.
+</p>
+
+</div>
+
+
+<div class="relative pl-14 pb-10">
+
+<div class="timeline-dot absolute left-3 top-1 w-4 h-4 rounded-full bg-amber-600 border-4 border-chc-50"></div>
+
+<h4 class="font-serif text-xl font-bold">
+± 500 SM — Dunia Klasik
+</h4>
+
+<p class="text-sm text-slate-500 mt-2">
+Yunani dan kemudian Romawi memberikan pengaruh besar terhadap
+politik, hukum, filsafat, seni, dan ilmu pengetahuan.
+</p>
+
+</div>
+
+
+<div class="relative pl-14">
+
+<div class="timeline-dot absolute left-3 top-1 w-4 h-4 rounded-full bg-amber-600 border-4 border-chc-50"></div>
+
+<h4 class="font-serif text-xl font-bold">
+± 1293 M — Majapahit
+</h4>
+
+<p class="text-sm text-slate-500 mt-2">
+Salah satu kerajaan besar dalam sejarah Nusantara dengan jaringan
+politik, perdagangan, dan kebudayaan yang luas.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- ARCHIVE -->
+<!-- ========================================================= -->
+
+<section id="archive" class="mt-20">
+
+<div class="text-center mb-8">
+
+<span class="text-xs tracking-widest text-amber-700 font-bold">
+DIGITAL HERITAGE ARCHIVE
+</span>
+
+<h3 class="text-3xl font-bold font-serif text-chc-800 mt-2">
+Arsip Warisan
+</h3>
+
+</div>
+
+
+<div class="grid md:grid-cols-3 gap-6">
+
+<div class="bg-white rounded-2xl p-6 shadow">
+<div class="text-4xl">🏺</div>
+<h4 class="fon
